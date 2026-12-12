@@ -1,5 +1,7 @@
 # Unbounded shortest cycles in two-variable integer linear-constraint loops
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25136508.svg)](https://doi.org/10.5281/zenodo.25136508)
+
 **Yuanhongde Wang** · [ORCID](https://orcid.org/0009-0002-0915-1481) · December 2026 · Research preprint
 
 [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex) · [Lean proof](lean/ShortestLoop.lean) · [Reproduction](#reproduction)
