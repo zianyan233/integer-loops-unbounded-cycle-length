@@ -1,0 +1,35 @@
+{
+  "status": "SOLVED",
+  "target": "Mishel Carelli, Loop Termination and Generalized Collatz Sequences, ICALP 2026, LIPIcs 374:175, §3.1 p. 175:7, Question 12",
+  "source": "https://doi.org/10.4230/LIPIcs.ICALP.2026.175",
+  "headline": "No dimension-only upper bound on the shortest positive cycle exists, already with two integer state variables and two inequalities.",
+  "theorems": [
+    "For every m ≥ 1, the equation x′ + m y′ = x + 1 has exactly the positive multiples of m as closed-trace lengths. This spectrum persists in higher dimensions by padding.",
+    "For any dimension with at most one inequality, a positive cycle implies a self-loop. Dimension one has sharp bound two, with the universal upper bound due to Carelli, Theorem 14.",
+    "For m ≥ 4, five inequalities suffice for a bounded full-dimensional transition simplex in four dimensions whose integer points are strictly interior and constitute exactly one directed m-cycle. The inequality count is minimal for nonempty bounded full-dimensional transition polytopes in four dimensions."
+  ],
+  "scope": "Question 12 only. This does not resolve general termination, the generalized Collatz conjecture, or the complexity of deciding whether a cycle exists.",
+  "lean_files": [
+    "lean/ShortestLoop.lean"
+  ],
+  "entry_point": "ShortestLoop.question12",
+  "verify_cmd": "(cd lean && lake build ShortestLoop) && (cd lean && lake env python3 -B ../verification/replay.py) && python3 -B verification/check.py && python3 -B verification/simplex.py",
+  "dependencies": {
+    "lean": "4.33.1",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "verification": "Lean 4.33.1 with Mathlib verifies the negative answer, exact return lengths, one-row and two-row boundaries, integer transition graphs, strict thickening, coordinate transformations and the four-row ray lemma. All 36 checked declarations use only standard axioms or subsets thereof. Two exact Python suites supplement the proof. The one-variable upper bound is cited; geometric interpretation, encoding size and model comparisons are proved in the paper.",
+  "axiom_reports": 36,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "reports": [
+    "verification/build.log",
+    "verification/strict.log",
+    "verification/check.json",
+    "verification/simplex.json"
+  ],
+  "paper": "paper/main.pdf"
+}

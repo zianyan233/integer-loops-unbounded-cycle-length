@@ -1,0 +1,19 @@
+{
+  "title": "Unbounded shortest cycles in two-variable integer linear-constraint loops",
+  "authors": [
+    {
+      "given-names": "Yuanhongde",
+      "family-names": "Wang",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "date": "2026-12-13",
+  "version": "1.0.0",
+  "status": "preprint",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "abstract": "Integer single-path linear-constraint loops can have arbitrarily long shortest positive cycles even with two state variables and two inequality rows. A bounded full-dimensional five-facet simplex can also have exactly the transitions of one prescribed cycle. This answers Carelli's ICALP 2026 Question 12.",
+  "verification": "Lean 4.33.1 checks the exact cycle spectrum, integer transition matrices and geometry through 36 standard-only probes. Two exact suites and independent clean replay passed. The published one-variable upper bound is attributed to Carelli.",
+  "aiDisclosure": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication."
+}

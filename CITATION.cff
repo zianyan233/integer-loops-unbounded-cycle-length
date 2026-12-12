@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use the proofs or verification programs, please cite this version."
+type: software
+title: "Unbounded shortest cycles in two-variable integer linear-constraint loops"
+authors:
+  - family-names: Wang
+    given-names: Yuanhongde
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/zianyan233/integer-loops-unbounded-cycle-length"
+keywords:
+  - integer linear-constraint loops
+  - cycle detection
+  - lattice polytopes
+  - formal verification

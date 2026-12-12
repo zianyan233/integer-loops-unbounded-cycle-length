@@ -1,0 +1,208 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,left=30mm,right=30mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,unicode-math,lmodern,xcolor}
+\newenvironment{proof}{\par\smallskip\noindent\emph{Proof.}\ }{\hfill\rule{5pt}{5pt}\par\smallskip}
+\definecolor{link}{RGB}{21,75,104}
+\usepackage[colorlinks=true,urlcolor=link,citecolor=link,linkcolor=link]{hyperref}
+\hypersetup{pdftitle={Unbounded shortest cycles in two-variable integer linear-constraint loops},pdfauthor={Yuanhongde Wang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Nat}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Spec}{\operatorname{Spec}}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.06}
+\raggedbottom
+\title{\vspace{-1em}\bfseries Unbounded shortest cycles in two-variable\\integer linear-constraint loops}
+\author{Yuanhongde Wang\\[-1pt]\small\href{https://orcid.org/0009-0002-0915-1481}{ORCID 0009-0002-0915-1481}}
+\date{December 2026 \quad\textbar\quad Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+The minimum length of a cycle in an integer single-path linear-constraint loop cannot be bounded in terms of the number of state variables. This answers Question~12 of Carelli (ICALP 2026). For each positive integer $m$, one equation in two old and two new coordinates realizes exactly the positive multiples of $m$ as return lengths. Two inequality rows suffice, whereas one row cannot force a shortest cycle longer than one. For $m\ge4$ a second construction gives a bounded, full-dimensional transition simplex in $\R^4$. Its integer transitions form a single directed $m$-cycle and lie strictly inside the simplex. The five facets are best possible for such a bounded polytope.
+\end{abstract}
+
+\section{The dimension question}
+An integer single-path linear-constraint loop in $n$ state variables has a transition relation
+\[
+ R=\{(s,t)\in\Z^n\times\Z^n:A s+B t\le b\},
+ \qquad A,B\in\Z^{r\times n},\quad b\in\Z^r .
+\]
+Rows are conjoined. A guard can be included by putting zeros in the corresponding rows of $B$. One may use a transition polyhedron over the reals to describe the constraints, but the actual states must be integral. There is no initial state constraint and no requirement that the update be given by an affine function. These are the conventions of Carelli~\cite[Sections 2.3--2.4]{carelli}.
+
+Write $\Spec(R)$ for the set of positive integers $k$ such that $s_0,\ldots,s_k=s_0$ is a trace, meaning that $(s_i,s_{i+1})\in R$ for $0\le i<k$. In particular a self-loop counts, and one may repeat a shorter cycle. The trace must take at least one step, as in Example~8 and Proposition~10 of~\cite{carelli}. Requiring distinct states before the return would not change the minimum: any repeated state strictly before the end gives a shorter closed subtrace.
+
+Question~12 of~\cite[Section 3.1, p.~175:7]{carelli} asks whether
+\begin{equation}\label{question}
+  \forall n\ \exists M(n)\ \forall R\ \bigl(\Spec(R)\ne\varnothing
+             \ \Longrightarrow\ \min\Spec(R)\le M(n)\bigr),
+\end{equation}
+where $M(n)$ is a natural number and $R$ ranges over all such loops in dimension $n$. Proposition~11 there gives examples with shortest length $2^n$, leaving open a bound at each fixed $n$. We show that both $n$ and $r$ can be fixed at two while the minimum tends to infinity.
+
+\section{A modular counter in two variables}\label{sec:two}
+Write $s=(x,y)$ and $t=(x',y')$. For any $m\in\Z_{\ge1}$ consider just
+\begin{equation}\label{eq}
+                         x'+m y'=x+1.
+\end{equation}
+Both $y$ and $y'$ are state coordinates. In particular, this is not an assignment using a modulus operation or an auxiliary existential variable. In the order $(x,y,x',y')$, its two rows are
+\[
+ \left[\begin{array}{rrrr|r}
+  -1&0&1&m&1\\
+   1&0&-1&-m&-1
+ \end{array}\right].
+\]
+Throughout, the entries before the bar give the coefficients of one weak upper inequality and the entry after it gives the right-hand side.
+
+\begin{theorem}\label{period}
+The spectrum of~\eqref{eq} is $m\Z_{\ge1}$. Consequently \eqref{question} fails at every $n\ge2$, even with only two inequality rows.
+\end{theorem}
+\begin{proof}
+On a closed trace of length $k$, summation gives
+\[
+     k=\sum_{i=0}^{k-1}(x_{i+1}-x_i+m y_{i+1})
+       =m\sum_{i=0}^{k-1}y_{i+1}.
+\]
+The last sum is an integer, so $m\mid k$. Conversely, put $a_0=(0,1)$ and $a_i=(i,0)$ for $1\le i<m$. These $m$ states in order, followed by $a_0$, satisfy~\eqref{eq}. Indeed, every nonreturn step increments $x$ with next $y'=0$, and the return has $x'=0,y'=1$. This works also for $m=1$. Repetition gives all the claimed lengths.
+
+For higher dimensions append zero columns in both coefficient blocks. Projection preserves every trace, and one can lift a trace by setting all extra coordinates to zero. Thus the spectrum is unchanged. Taking $m$ larger than any proposed bound proves the claim.
+\end{proof}
+
+\begin{proposition}\label{rows}
+With at most one inequality row, any integer loop having a cycle has a self-loop.
+\end{proposition}
+\begin{proof}
+With no rows every step is allowed. With one row $a\cdot s+b\cdot t\le c$, suppose no self-loop exists. On every step,
+\[
+               a\cdot s+b\cdot t\le c<a\cdot s+b\cdot s.
+\]
+Thus $b\cdot t<b\cdot s$, which forbids a return.
+\end{proof}
+
+The dimension is sharp as well. For one variable, Carelli~\cite[Theorem 14]{carelli} proves the upper bound two. It is attained by $x+x'=1$, since $0\to1\to0$ is a trace and $2x=1$ has no integer solution. If zero variables are admitted, the state space has one element, so any cycle implies a self-loop.
+
+\section{A bounded deterministic transition graph}
+The one equation allows infinitely many choices of successor. Neither this freedom nor the unboundedness of its real solution set is essential. Add six rows to \eqref{eq}:
+\begin{equation}\label{guard}
+     0\le x\le m-1,\qquad 1\le x+my\le m,\qquad 0\le x'\le m-1 .
+\end{equation}
+For clarity, the full matrix in this case is
+\[
+\left[\begin{array}{rrrr|r}
+ -1&0&0&0&0\\
+ 1&0&0&0&m-1\\
+ -1&-m&0&0&-1\\
+ 1&m&0&0&m\\
+ 0&0&-1&0&0\\
+ 0&0&1&0&m-1\\
+ -1&0&1&m&1\\
+ 1&0&-1&-m&-1
+\end{array}\right].
+\]
+The first four inequalities admit exactly the integer states $a_0,\ldots,a_{m-1}$. If $x=0$ they force $y=1$; otherwise they force $y=0$. The equation gives $1\le x'+my'=x+1\le m$, so the target is also on the list. The unique admissible residue of $x+1$ determines $x'$, and then $y'$ is forced. Hence the \emph{entire} integer edge set is
+\begin{equation}\label{cycle}
+                a_i\longrightarrow a_{(i+1)\bmod m}\qquad(0\le i<m).
+\end{equation}
+All other states have no incoming or outgoing edge. This determinism is over the integers, with two state variables. It does not apply to the unconstrained padding coordinates used in Theorem~\ref{period}.
+
+\newpage
+\subsection*{A minimal bounded realization}
+\begin{theorem}\label{simplex}
+For every $m\ge4$, the integer edge set \eqref{cycle} can be realized by a bounded, full-dimensional simplex with five integer inequalities in $\R^4$. All its integer points can be made strictly interior. No bounded full-dimensional transition polytope in $\R^4$ can be described by fewer inequalities.
+\end{theorem}
+\begin{proof}
+Set $c=m-3\ge1$. Change coordinates in the space of transitions:
+\begin{align*}
+ p&=x+y-(c+1)y'-1, & q&=y,\\
+ r&=y', & h&=x'+(c+3)y'-x-1 .
+\end{align*}
+This affine transformation preserves the integer lattice in both directions, with inverse
+\[
+  (x,y,x',y')=\bigl(p-q+(c+1)r+1,\ q,\ h+p-q-2r+2,\ r\bigr).
+\]
+Use the weighted simplex
+\begin{equation}\label{sim}
+  p,q,r,h\ge0,\qquad p+c(q+r)+(c+1)h\le c .
+\end{equation}
+Equivalently the augmented row matrix in the original coordinates is
+\begin{equation}\label{rows5}
+\left[\begin{array}{rrrr|r}
+ -1&-1&0&c+1&-1\\
+ 0&-1&0&0&0\\
+ 0&0&0&-1&0\\
+ 1&0&-1&-(c+3)&-1\\
+ -c&c+1&c+1&(c+1)(c+3)-1&2c+2
+\end{array}\right].
+\end{equation}
+For an integer point of \eqref{sim}, the last coefficient forces $h=0$. Also $q+r\le1$. The inverse now gives a complete list:
+\[
+\begin{array}{ccl}
+(q,r)&p&\text{transition}\\ \hline
+ (1,0)&0&(0,1)\to(1,0)\\
+ (0,0)&0,\ldots,c&(p+1,0)\to(p+2,0)\\
+ (0,1)&0&(m-1,0)\to(0,1).
+\end{array}
+\]
+Every listed point satisfies \eqref{sim}, so there are exactly $m$ integer edges.
+
+For the strict version, replace each row $a\cdot z\le b$ of \eqref{rows5} by
+\begin{equation}\label{strict}
+                       2a\cdot z\le 2b+1.
+\end{equation}
+An integer point satisfies this if and only if it satisfies the old row, and then the new inequality is strict. To see directly that the new real polytope is again a simplex, put $e=1/2$ and translate all four transformed coordinates by $+e$. In the translated coordinates $P,Q,R,H$ the conditions are nonnegativity and
+\[
+   P+c(Q+R)+(c+1)H\le c+(3c+3)e .
+\]
+All coefficients and the right-hand side are positive. The origin and the four positive axis intercepts are affinely independent and span this simplex.
+
+Finally, take any nonempty intersection of at most four closed half-spaces in $\R^4$, padding by tautologies to get a square system $Lz\le b$. If $L$ is singular, take a nonzero kernel vector $v$; otherwise solve $Lv=-\mathbf{1}$. In either case every feasible $z$ gives the ray $z+tv$ for all $t\ge0$. This proves the minimality assertion.
+\end{proof}
+
+\newpage
+\section{Scope and verification}
+The examples use a constant number of rows and $O(\log m)$ bits in binary encoding for $m\ge4$, even after \eqref{strict}. Taking $m=2^j$ therefore produces exponentially long shortest cycles relative to input size. This is a lower bound on explicit trace length, not on the time required to decide cycle existence.
+
+Two model distinctions matter. First, over the rationals or the reals, averaging the edges of a closed trace gives a diagonal transition: the average target equals the average source, and each inequality survives averaging. For instance, \eqref{eq} admits a constant trace with $y=1/m$. Second, the deterministic integer graph in \eqref{cycle} for $m\ge4$ cannot be the restriction of one affine update, even with a guard. The first coordinate of such an update on $(x,0)$ would be affine in $x$. Its values at $1$ and $2$ force $x+1$, contradicting the return from $(m-1,0)$. Thus the examples do not fall under the affine-update hypothesis of Carelli and Finkbeiner~\cite[Section 2.1]{affine}. They do not resolve the general termination problem.
+
+\paragraph{Formal scope.} The accompanying Lean development defines a loop by its integer rows and a cycle by a positive-length closed trace. It proves the exact spectra, the failure of \eqref{question}, the exact integer graph, the five-row equivalence, strict thickening, the real coordinate identities and the four-row ray lemma. The one-variable upper bound is cited, not reproved. The geometric interpretation, encoding-size observation and model comparison are arguments in this paper. The exact Python checks in the repository are finite regression tests, not the proof for all $m$.
+
+\begin{center}
+\begin{tabular}{ll}
+\hline
+Statement & Selected names in \texttt{ShortestLoop.lean}\\ \hline
+Return lengths and Question~12 & \texttt{skeleton\_spectrum}, \texttt{unbounded}, \texttt{question12}\\
+Row and dimension boundaries & \texttt{at\_most\_one\_row}, \texttt{two\_rows\_no\_bound}, \texttt{one\_sharp}\\
+Integer graph \eqref{cycle} & \texttt{edges}, \texttt{deterministic}, \texttt{distinct}\\
+Equivalence of \eqref{rows5} and \eqref{cycle} & \texttt{five\_rows}, \texttt{five\_edges}, \texttt{five\_spectrum}\\
+Strict form and geometry & \texttt{thicken\_strict}, \texttt{shifted\_simplex}, \texttt{four\_rows\_ray}\\ \hline
+\end{tabular}
+\end{center}
+
+\paragraph{Reproduction.}
+The archive pins Lean and Mathlib to version 4.33.1. Run the following from its root with the dependencies cached:
+\begin{verbatim}
+(cd lean && lake build ShortestLoop)
+(cd lean && lake env python3 -B ../verification/replay.py)
+python3 -B verification/check.py
+python3 -B verification/simplex.py
+\end{verbatim}
+The second command recompiles the module without prebuilt project objects and checks all 36 axiom reports. The last two commands regenerate the JSON reports. The first suite exhausts all feasible coordinate ranges in the eight-row example for 52 moduli and computes positive return lengths by relation composition. The second tests the five-row construction for every $4\le m\le101$, including all 5,145 integer edges, and checks rational vertex incidences before and after thickening.
+
+\paragraph{Disclosure.} AI tools assisted mathematical exploration, drafting, implementation and formal verification. This preprint has not been peer reviewed.
+
+\begin{thebibliography}{2}
+\raggedright
+\bibitem{carelli}
+M.~Carelli. \emph{Loop Termination and Generalized Collatz Sequences}.
+ICALP 2026, LIPIcs 374, 175:1--175:21.
+\href{https://doi.org/10.4230/LIPIcs.ICALP.2026.175}{doi:10.4230/LIPIcs.ICALP.2026.175}.
+\href{https://arxiv.org/abs/2605.15094}{arXiv:2605.15094}.
+\bibitem{affine}
+M.~Carelli and B.~Finkbeiner. \emph{Cycle Detection for Affine Integer Linear Loops}.
+Kalpa Publications in Computing 23 (2026), 1--9.
+\href{https://doi.org/10.29007/js2s}{doi:10.29007/js2s}.
+\end{thebibliography}
+\end{document}

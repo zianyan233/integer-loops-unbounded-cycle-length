@@ -1,0 +1,9 @@
+{
+  "box_pairs": 24300,
+  "exhaustive_pairs": 532004,
+  "integer_edges": 1719,
+  "large_transitions": 36,
+  "lengths": 5261,
+  "moduli": 52,
+  "one_row_matrices": 243
+}
